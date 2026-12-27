@@ -460,9 +460,9 @@
                   "ticks": false,
                   "domain": false,
                   "labelFontSize": 13,
-                  "labelLimit": 190,
+                  "labelLimit": 230,
                   "labelColor": "#111827",
-                  "labelExpr": "datum.label == 'Congo, Dem. Rep.' ? 'DR Congo' : datum.label == 'Somalia, Fed. Rep.' ? 'Somalia' : datum.label == 'Russian Federation' ? 'Russia' : datum.label"
+                  "labelExpr": "datum.label == 'Congo, Dem. Rep.' ? 'DR Congo' : datum.label == 'Central African Republic' ? 'Central African Rep.' : datum.label == 'Somalia, Fed. Rep.' ? 'Somalia' : datum.label == 'Russian Federation' ? 'Russia' : datum.label"
                 }
               },
               "x": {
@@ -520,9 +520,9 @@
                   "ticks": false,
                   "domain": false,
                   "labelFontSize": 13,
-                  "labelLimit": 190,
+                  "labelLimit": 230,
                   "labelColor": "#111827",
-                  "labelExpr": "datum.label == 'Congo, Dem. Rep.' ? 'DR Congo' : datum.label == 'Somalia, Fed. Rep.' ? 'Somalia' : datum.label == 'Russian Federation' ? 'Russia' : datum.label"
+                  "labelExpr": "datum.label == 'Congo, Dem. Rep.' ? 'DR Congo' : datum.label == 'Central African Republic' ? 'Central African Rep.' : datum.label == 'Somalia, Fed. Rep.' ? 'Somalia' : datum.label == 'Russian Federation' ? 'Russia' : datum.label"
                 }
               },
               "x": {

@@ -16,7 +16,7 @@ Three in ten people in Japan are 65 or older. In 1960 it was one in 17, and Brit
 ## Caveats
 
 - **These are estimates.** The World Bank applies the UN's age profiles to its own population totals. Few countries count their people every year.
-- **Monaco tops the list at 36%,** but it has fewer than 40,000 people, many of whom moved there. Japan is the oldest country of any size.
+- **Monaco tops the list at 36%,** but it has fewer than 40,000 people. Japan is the oldest country of any size.
 - **A low share does not mean short lives.** Qatar and the United Arab Emirates are the lowest, under 2%, and are full of working-age people from abroad.
 - **65 is only a line on a chart.** It is not the pension age everywhere, and people at 65 are healthier in some countries than in others.
 
