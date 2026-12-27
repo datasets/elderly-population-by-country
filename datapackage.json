@@ -1,0 +1,550 @@
+{
+  "name": "elderly-population-by-country",
+  "title": "Elderly Population by Country",
+  "description": "Three in ten people in Japan are 65 or older. In 1960 it was one in 17, half the share in Britain. How many people are 65 and over, and their share of the population, by country and year since 1960.",
+  "keywords": [
+    "elderly population by country",
+    "population over 65 by country",
+    "aging population statistics",
+    "oldest countries in the world",
+    "Japan aging population",
+    "percentage of population over 65",
+    "China elderly population"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://datacatalog.worldbank.org/public-licenses#cc-by"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Bank, World Development Indicators",
+      "path": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "maxLagDays": 800,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "elderly-population": {
+          "key": [
+            "country_code",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.03
+        },
+        "elderly-population-regions": {
+          "key": [
+            "region_code",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.05
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "elderly-population",
+      "path": "data/elderly-population.csv",
+      "title": "People aged 65 and over by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Three-letter country code. The World Bank uses XKX for Kosovo and CHI for the Channel Islands."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, as the World Bank names it."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year the figure is for."
+          },
+          {
+            "name": "share_65_plus_percent",
+            "type": "number",
+            "description": "People aged 65 and over as a share of the whole population, percent."
+          },
+          {
+            "name": "people_65_plus",
+            "type": "integer",
+            "description": "Number of people aged 65 and over."
+          }
+        ]
+      }
+    },
+    {
+      "name": "elderly-population-regions",
+      "path": "data/elderly-population-regions.csv",
+      "title": "People aged 65 and over for the world, regions and income groups",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region_code",
+            "type": "string",
+            "description": "World Bank code for the group."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World, region, income group or other group of countries. Groups overlap."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year the figure is for."
+          },
+          {
+            "name": "share_65_plus_percent",
+            "type": "number",
+            "description": "People aged 65 and over as a share of the whole population, percent."
+          },
+          {
+            "name": "people_65_plus",
+            "type": "integer",
+            "description": "Number of people aged 65 and over."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "japan-uk",
+      "title": "Three in ten people in Japan are now 65 or older",
+      "description": "People aged 65 and over, percent of the population, 1960 to 2025. Britain had twice Japan's share in 1960, 12% against 6%. Japan passed Britain in 1998 and reached 30% in 2025, when Britain was at 20%.",
+      "resources": [
+        "elderly-population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "isValid(datum.share_65_plus_percent) && datum.share_65_plus_percent !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.share_65_plus_percent)/1",
+            "as": "v"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.country_code == 'GBR'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1960,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percent of people aged 65 and over",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Percent aged 65 and over",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.country_code == 'JPN'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1960,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percent of people aged 65 and over",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Percent aged 65 and over",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.country_code == 'JPN'"
+              },
+              {
+                "calculate": "'Japan'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5,
+              "dy": 4
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1960,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percent of people aged 65 and over",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.country_code == 'GBR'"
+              },
+              {
+                "calculate": "'Britain'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 5,
+              "dy": 4
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1960,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percent of people aged 65 and over",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "most",
+      "title": "China has as many people over 65 as Brazil has people",
+      "description": "The ten countries with the most people aged 65 and over in 2025, in millions. China has 210 million, a quarter of the world's total and about as many people as live in Brazil. India has 108 million and the United States 63 million.",
+      "resources": [
+        "elderly-population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "isValid(datum.people_65_plus) && datum.people_65_plus !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.people_65_plus)/1000000",
+            "as": "v"
+          },
+          {
+            "filter": "datum.yr == 2025"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "rk"
+              }
+            ],
+            "sort": [
+              {
+                "field": "v",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rk <= 10"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 190,
+                  "labelColor": "#111827",
+                  "labelExpr": "datum.label == 'Congo, Dem. Rep.' ? 'DR Congo' : datum.label == 'Somalia, Fed. Rep.' ? 'Somalia' : datum.label == 'Russian Federation' ? 'Russia' : datum.label"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    250
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'China'",
+                  "value": "#111827"
+                },
+                "value": "#c9ced6"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Million people aged 65 and over in 2025",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 190,
+                  "labelColor": "#111827",
+                  "labelExpr": "datum.label == 'Congo, Dem. Rep.' ? 'DR Congo' : datum.label == 'Somalia, Fed. Rep.' ? 'Somalia' : datum.label == 'Russian Federation' ? 'Russia' : datum.label"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    250
+                  ]
+                }
+              },
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ",d"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
