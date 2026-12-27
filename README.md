@@ -4,9 +4,9 @@ Three in ten people in Japan are 65 or older. In 1960 it was one in 17, and Brit
 
 - **China has 210 million people over 65,** about as many as live in Brazil. That is a quarter of the world's total.
 - **South Korea is ageing faster than Japan did.** Its share went from 7% to 20% in 25 years. Japan took 35.
-- **A fifth of the population over 65 used to be a freak.** In 2000 only Monaco had reached it. By 2025, 38 countries and territories had.
+- **A fifth of the population over 65 used to be a rarity.** In 2000 Monaco was the only place on earth that old. By 2025, 38 countries and territories were.
 - **The world's share has doubled,** from 5% in 1960 to 10% in 2025.
-- **Some countries are getting younger.** In 17, most of them in Africa, the share is smaller than in 2000. In Uganda and Mali it is just over 2%.
+- **Some countries are getting younger.** In 17 the share is smaller than in 2000, and all but Yemen are in Africa. In Uganda and Mali it is just over 2%.
 
 ## Data
 
